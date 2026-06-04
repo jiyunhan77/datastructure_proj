@@ -1,4 +1,5 @@
 #include "ds/ScoreTree.h"
+#include "TerminalStyle.h"
 #include <iostream>
 
 ScoreTree::ScoreTree() : root(nullptr), count(0) {}
@@ -39,18 +40,21 @@ bool ScoreTree::containsPlayer(const std::string& playerName) const {
 void ScoreTree::printDescendingRecursive(Node* current, int& rank) const {
     if (current == nullptr) return;
     printDescendingRecursive(current->right, rank);
-    std::cout << "  " << rank++ << ". "
+    std::cout << "  " << term::Bold << rank++ << "." << term::Reset << " "
               << current->record.playerName
-              << " - " << current->record.score << "\n";
+              << " - " << term::color(term::Yellow, std::to_string(current->record.score))
+              << "\n";
     printDescendingRecursive(current->left, rank);
 }
 
 void ScoreTree::printDescending() const {
     if (root == nullptr) {
-        std::cout << "No scores recorded.\n";
+        std::cout << term::Dim << "아직 기록된 점수가 없습니다." << term::Reset << "\n";
         return;
     }
-    std::cout << "Score ranking (high -> low):\n";
+    std::cout << term::Bold << term::Yellow
+              << "점수 랭킹 (높은 순)"
+              << term::Reset << ":\n";
     int rank = 1;
     printDescendingRecursive(root, rank);
 }

@@ -1,4 +1,5 @@
 #include "ds/DungeonGraph.h"
+#include "TerminalStyle.h"
 #include <iostream>
 
 DungeonGraph::DungeonGraph() : roomCount(0) {}
@@ -87,23 +88,27 @@ void DungeonGraph::printConnectionsOf(int roomId) const {
     if (!isValidRoomId(roomId)) return;
     const DynamicArray<int>& adj = nodes[roomId].neighbors;
     if (adj.isEmpty()) {
-        std::cout << "  (no connections)\n";
+        std::cout << "  " << term::Dim << "(연결된 길 없음)" << term::Reset << "\n";
         return;
     }
     for (int i = 0; i < adj.size(); ++i) {
         int nid = adj[i];
         if (nodes[nid].room != nullptr) {
-            std::cout << "  - " << nodes[nid].room->getName() << "\n";
+            std::cout << "  → " << term::room(nodes[nid].room->getName()) << "\n";
         }
     }
 }
 
 void DungeonGraph::printMap() const {
-    std::cout << "=========== Dungeon Map ===========\n";
+    std::cout << term::Bold << term::Cyan
+              << "╔════════════ 던전 지도 ════════════╗"
+              << term::Reset << "\n";
     for (int i = 0; i < roomCount; ++i) {
         if (nodes[i].room == nullptr) continue;
-        std::cout << "[" << nodes[i].room->getName() << "]\n";
+        std::cout << term::room("[" + nodes[i].room->getName() + "]") << "\n";
         printConnectionsOf(i);
     }
-    std::cout << "===================================\n";
+    std::cout << term::Bold << term::Cyan
+              << "╚═══════════════════════════════════╝"
+              << term::Reset << "\n";
 }

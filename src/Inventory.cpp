@@ -1,4 +1,5 @@
 #include "ds/Inventory.h"
+#include "TerminalStyle.h"
 #include <iostream>
 
 Inventory::Inventory() : head(nullptr), count(0) {}
@@ -74,13 +75,14 @@ void Inventory::clear() {
 
 void Inventory::print() const {
     if (head == nullptr) {
-        std::cout << "Inventory is empty.\n";
+        std::cout << term::Dim << "가방이 비어 있습니다." << term::Reset << "\n";
         return;
     }
-    std::cout << "Inventory (" << count << " item(s)):\n";
+    std::cout << term::Bold << term::Yellow << "가방"
+              << term::Reset << " (" << count << "개):\n";
     Node* cur = head;
     while (cur != nullptr) {
-        std::cout << "  - ";
+        std::cout << "  • ";
         cur->item.print();
         cur = cur->next;
     }

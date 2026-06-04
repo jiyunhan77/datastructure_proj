@@ -1,4 +1,5 @@
 #include "Item.h"
+#include "TerminalStyle.h"
 #include <iostream>
 
 Item::Item() : name(""), description(""), value(0) {}
@@ -11,5 +12,7 @@ std::string Item::getDescription() const { return description; }
 int Item::getValue() const { return value; }
 
 void Item::print() const {
-    std::cout << name << " (value " << value << "): " << description << "\n";
+    std::cout << term::item(name)
+              << " " << term::Dim << "(가치 " << value << ")" << term::Reset
+              << ": " << description << "\n";
 }

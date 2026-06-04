@@ -1,4 +1,5 @@
 #include "Monster.h"
+#include "TerminalStyle.h"
 #include <iostream>
 
 Monster::Monster()
@@ -14,7 +15,7 @@ bool Monster::isDefeated() const { return defeated; }
 void Monster::markDefeated() { defeated = true; }
 
 void Monster::print() const {
-    std::cout << name;
-    if (defeated) std::cout << " [cleared]";
+    std::cout << term::color(term::Magenta, name);
+    if (defeated) std::cout << " " << term::color(term::Green, "[클리어]");
     std::cout << "\n";
 }

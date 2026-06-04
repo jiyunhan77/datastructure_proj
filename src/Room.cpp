@@ -1,4 +1,5 @@
 #include "Room.h"
+#include "TerminalStyle.h"
 #include <iostream>
 
 Room::Room()
@@ -44,23 +45,28 @@ Monster* Room::getActiveMonster() {
 }
 
 void Room::printDescription() const {
-    std::cout << "\nLocation: " << name << "\n";
-    std::cout << description << "\n";
+    std::cout << "\n" << term::Bold << term::Green
+              << "╔══ 현재 위치: " << name << " ══╗"
+              << term::Reset << "\n";
+    std::cout << description << "\n\n";
 
     if (items.isEmpty()) {
-        std::cout << "Items: none\n";
+        std::cout << term::Bold << "아이템" << term::Reset << ": "
+                  << term::Dim << "없음" << term::Reset << "\n";
     } else {
-        std::cout << "Items here:\n";
+        std::cout << term::Bold << term::Yellow << "발견한 아이템"
+                  << term::Reset << ":\n";
         for (int i = 0; i < items.size(); ++i) {
-            std::cout << "  - ";
+            std::cout << "  • ";
             items[i].print();
         }
     }
 
     if (!monsters.isEmpty()) {
-        std::cout << "Who's here:\n";
+        std::cout << term::Bold << term::Magenta << "누가 있나요?"
+                  << term::Reset << ":\n";
         for (int i = 0; i < monsters.size(); ++i) {
-            std::cout << "  - ";
+            std::cout << "  • ";
             monsters[i].print();
         }
     }

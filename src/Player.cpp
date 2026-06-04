@@ -1,4 +1,5 @@
 #include "Player.h"
+#include "TerminalStyle.h"
 #include <iostream>
 
 Player::Player(const std::string& name)
@@ -36,9 +37,11 @@ Inventory& Player::getInventory() { return inventory; }
 const Inventory& Player::getInventory() const { return inventory; }
 
 void Player::printStatus() const {
-    std::cout << "Player: " << name
-              << " | Score: " << score
-              << " | Hearts: ";
-    for (int i = 0; i < hp; ++i) std::cout << "<3 ";
+    std::cout << term::Bold << "탐험가" << term::Reset << ": " << name
+              << "  |  " << term::Bold << "점수" << term::Reset << ": "
+              << term::color(term::Yellow, std::to_string(score))
+              << "  |  " << term::Bold << "하트" << term::Reset << ": ";
+    for (int i = 0; i < hp; ++i) std::cout << term::Red << "♥ " << term::Reset;
+    for (int i = hp; i < maxHp; ++i) std::cout << term::Dim << "♡ " << term::Reset;
     std::cout << "(" << hp << "/" << maxHp << ")\n";
 }
